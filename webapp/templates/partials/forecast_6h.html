@@ -1,0 +1,79 @@
+<div class="box is-fullwidth has-background-link-dark">
+    <div class="content">
+        <p class="title is-5 has-text-white">
+            <strong>Forecast in 6 hours:</strong>
+        </p>
+    </div>
+    <div class="columns">
+        <div class="column has-background-black has-text-white m-2">
+            <article class="media">
+                <div class="media-content">
+                    <div class="content">
+                        <p class="title is-5 has-text-white">
+                            <strong>Weather Description</strong>
+                        </p>
+                        <p>
+                            {{state.forecast_6h_desc}}
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="column has-background-black has-text-white m-2">
+            <article class="media">
+                <div class="media-content">
+                    <div class="content">
+                        <p class="title is-5 has-text-white">
+                            <strong>Temperature</strong>
+                        </p>
+                        <p>{{state.forecast_6h_temp}} °C</p>
+                    </div>
+                </div>
+                <div class="media-right">
+                    <figure class="image is-32x32">
+                        <img>{% include 'icons/temperature.html' %}</img>
+                    </figure>
+                </div>
+            </article>
+        </div>
+
+        <div class="column has-background-black has-text-white m-2">
+            <article class="media">
+                <div class="media-content">
+                    <div class="content">
+                        <p class="title is-5 has-text-white">
+                            <strong>Humidity</strong>
+                        </p>
+                        <p>
+                            {{state.forecast_6h_humidity}} %RH
+                        </p>
+                    </div>
+                </div>
+                <div class="media-right">
+                    <figure class="image is-32x32">
+                        <img>{% include 'icons/humidity.html' %}</img>
+                    </figure>
+                </div>
+            </article>
+        </div>
+
+        <div class="column has-background-black has-text-white m-2">
+            <article class="media">
+                <div class="media-content">
+                    <div class="content">
+                        <p class="title is-5 has-text-white">
+                            <strong>Pressure</strong>
+                        </p>
+                        <p>{{state.forecast_6h_pressure}} HPa</p>
+                    </div>
+                </div>
+                <div class="media-right">
+                    <figure class="image is-32x32">
+                        <img>{% include 'icons/pressure.html' %}</img>
+                    </figure>
+                </div>
+            </article>
+        </div>
+    </div>
+</div>

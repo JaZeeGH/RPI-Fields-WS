@@ -1,0 +1,15 @@
+# Ignore Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore data and webapp state folders
+data/
+*.log
+webapp/state/
+
+# Ignore environment files
+.env
+venv/
+.envrc

@@ -1,0 +1,53 @@
+<nav class="navbar mb-6 has-background-info-dark">
+  <div class="navbar-brand">
+    <header class="title p-3 is-flex">
+      {% include 'icons/logo.html' %}
+      <div class="ml-4">Raspberry-Pi Fields Weather Station</div>
+    </header>
+    <span class="navbar-burger has-background-info" data-target="navbarMenu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+    </span>
+  </div>
+  <div id="navbarMenu" class="navbar-menu">
+    <div class="navbar-end">
+      <div class="navbar-item">
+        <div class="buttons">
+          <a id="index" class="button {{ 'is-primary' if request.endpoint == 'index' else '' }}"
+            href="{{ url_for('index') }}" {% if request.endpoint=='index' %}aria-current="page" {% endif %}>
+            Dashboard
+          </a>
+          <a id="history" class="button {{ 'is-primary' if request.endpoint == 'history' else '' }}"
+            href="{{ url_for('history') }}" {% if request.endpoint=='history' %}aria-current="page" {% endif %}>
+            History
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    // Get all "navbar-burger" elements
+    const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+    // Add a click event on each of them
+    $navbarBurgers.forEach(el => {
+      el.addEventListener('click', () => {
+
+        // Get the target from the "data-target" attribute
+        const target = el.dataset.target;
+        const $target = document.getElementById(target);
+
+        // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
+        el.classList.toggle('is-active');
+        $target.classList.toggle('is-active');
+
+      });
+    });
+
+  });
+
+  document.getElementById("{{active}}").classList.add("is-info");
+</script>

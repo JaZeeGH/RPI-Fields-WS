@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="theme-dark">
+
+<head>
+    <meta charset="utf-8" />
+    <title>RPI Weather Station</title>
+    <meta http-equiv="refresh" content="30">
+    <link rel="icon" href="{{ url_for('static', filename='raspberry-svgrepo-com.svg') }}" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+</head>
+
+<body>
+    {% include 'partials/navbar.html' %}
+    <section class="section">
+
+        <div class="box is-fullwidth has-background-info-dark">
+            <h1 class="title">Weather Dashboard</h1>
+            <h2 class="subtitle">Device: {{ state.device }} - Latest Update: {{ state.timestamp }}</h2>
+        </div>
+
+        {% include 'partials/current_indoor.html' %}
+        {% include 'partials/current_outdoor.html' %}
+        {% include 'partials/forecast_3h.html' %}
+        {% include 'partials/forecast_6h.html' %}
+
+
+    <div>
+      <p class="has-text-right is-size-7">Auto-refreshing every 30s</p>
+    </div>
+  </section>
+    <footer role="contentinfo">
+        <div class="box has-text-centered">
+            <p>This page was created by a student for SETU - South East Technological University in 2025.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

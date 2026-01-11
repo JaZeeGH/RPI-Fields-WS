@@ -1,0 +1,7 @@
+blynk-library-python
+sense-hat
+flask
+paho-mqtt
+requests
+gunicorn
+python-dotenv

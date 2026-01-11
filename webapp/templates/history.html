@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" class="theme-dark">
+
+<head>
+  <meta charset="utf-8" />
+  <title>RPI Weather Station</title>
+  <meta http-equiv="refresh" content="30">
+  <link rel="icon" href="{{ url_for('static', filename='raspberry-svgrepo-com.svg') }}" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+</head>
+
+<body>
+
+  {% include 'partials/navbar.html' %}
+
+  <section class="section">
+    <div class="box is-fullwidth has-background-info-dark">
+      <h1 class="title">Weather History</h1>
+      <p class="subtitle">Showing {{ rows|length }} entries</p>
+    </div>
+    <div class="box is-fullwidth has-background-bulma-primary-00">
+      <div class="table-container" style="max-height:65vh; overflow:auto">
+        <style>
+          .table.has-sticky-header thead th {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            background: #035346;
+          }
+        </style>
+        <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth has-sticky-header">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Device</th>
+              <th>Indoor Temp (°C)</th>
+              <th>Indoor Pressure (hPa)</th>
+              <th>Indoor Humidity (%)</th>
+              <th>Outdoor Temp (°C)</th>
+              <th>Outdoor Pressure (hPa)</th>
+              <th>Outdoor Humidity (%)</th>
+              <th>Outdoor Desc</th>
+              <th>Forecast 3h Temp (°C)</th>
+              <th>Forecast 3h Pressure (hPa)</th>
+              <th>Forecast 3h Humidity (%)</th>
+              <th>Forecast 3h Desc</th>
+              <th>Forecast 6h Temp (°C)</th>
+              <th>Forecast 6h Pressure (hPa)</th>
+              <th>Forecast 6h Humidity (%)</th>
+              <th>Forecast 6h Desc</th>
+            </tr>
+          </thead>
+          <tbody class="has-background-link-dark">
+            {% for row in rows %}
+            <tr>
+              <td>{{ row.timestamp }}</td>
+              <td>{{ row.device }}</td>
+              <td>{{ row.indoor_temp }}</td>
+              <td>{{ row.indoor_pressure }}</td>
+              <td>{{ row.indoor_humidity }}</td>
+              <td>{{ row.outdoor_temp }}</td>
+              <td>{{ row.outdoor_pressure }}</td>
+              <td>{{ row.outdoor_humidity }}</td>
+              <td>{{ row.outdoor_desc }}</td>
+              <td>{{ row.forecast_3h_temp }}</td>
+              <td>{{ row.forecast_3h_pressure }}</td>
+              <td>{{ row.forecast_3h_humidity }}</td>
+              <td>{{ row.forecast_3h_desc }}</td>
+              <td>{{ row.forecast_6h_temp }}</td>
+              <td>{{ row.forecast_6h_pressure }}</td>
+              <td>{{ row.forecast_6h_humidity }}</td>
+              <td>{{ row.forecast_6h_desc }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <p class="has-text-right is-size-7">Auto-refreshing every 30s</p>
+    </div>
+  </section>
+  <footer role="contentinfo">
+    <div class="box has-text-centered">
+      <p>This page was created by a student for SETU - South East Technological University in 2025.</p>
+    </div>
+  </footer>
+</body>
+
+</html>

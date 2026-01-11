@@ -1,0 +1,39 @@
+services:
+  # Main App
+  rpi-fields-main:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rpi-fields-ws:main
+    container_name: rpi-fields-main
+    restart: unless-stopped
+    env_file: [.env]
+
+    # Main entrypoint (root of project)
+    command: ["python3", "/app/main.py"]
+
+    # Mapping i2c-1 SenseHat and fb0 for LED Matrix
+    devices:
+      - "/dev/i2c-1:/dev/i2c-1"
+      - "/dev/fb0:/dev/fb0"
+    # Adding full hardware access for docker, docker also has to run with sudo command     
+    privileged: true
+
+    volumes:
+    # /dev/input volume is to find the Sense Hat Joystick
+      - /dev/input:/dev/input
+      - ./webapp/state:/app/webapp/state
+
+  # Web App
+  rpi-fields-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rpi-fields-ws:web
+    container_name: rpi-fields-web
+    restart: unless-stopped
+    env_file: [.env]
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./webapp/state:/app/webapp/state
